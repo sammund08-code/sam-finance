@@ -66,7 +66,7 @@ main{padding-top:calc(var(--header-total) + 8px)}
 .wealth-total20{padding:10px 0 16px}.wealth-total20 .value{font-size:clamp(35px,10vw,50px);margin:7px 0 4px}.wealth-bar20{display:flex;height:7px;gap:3px;border-radius:8px;overflow:hidden;background:var(--line);margin:14px 0 0}.wealth-bar20 span{min-width:0;border-radius:3px}.wealth-row20{gap:9px}.wealth-row20>span:first-child{display:flex;align-items:center;gap:8px}.wealth-dot20{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}.wealth-targets20{padding:18px 0 8px;border-top:1px solid var(--line);margin-top:12px}.wealth-goal20{padding:10px 0}.wealth-goal20 .catbar{height:4px;margin-top:8px}.wealth-goal20 small{font-size:12px}.date-group20{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.015em;padding:18px 0 5px}.quick-amount20{cursor:pointer}.category-suggestion20{display:block;color:var(--muted);font-size:12px;min-height:0;text-align:left;background:none;padding:7px 0}.category-suggestion20:empty{display:none}.cat-edit20{display:flex;gap:6px;align-items:center;margin:8px 0}.cat-edit20 input{flex:1;min-width:0}.cat-edit20 button{min-width:34px;padding:4px 8px}.tab-enter{animation:tabIn20 .24s cubic-bezier(.2,.8,.2,1)}@keyframes tabIn20{from{opacity:.7;transform:translateX(var(--tab-x,0px))}to{opacity:1;transform:translateX(0)}}details>summary{cursor:pointer}details>summary::marker{content:''}details>summary::-webkit-details-marker{display:none}details>summary:before{content:'›';display:inline-block;color:var(--muted);margin-right:8px;transform:rotate(0);transition:transform .2s ease}details[open]>summary:before{transform:rotate(90deg)}.saving-done20{background:var(--signal)!important;color:var(--bg)!important}.backup-note20{font-size:12px;color:var(--muted)}@media(prefers-reduced-motion:reduce){.tab-enter{animation:none!important}details>summary:before{transition:none}}
 
 /* 2.1: one vertical pull controller; fixed header and navigation never move. */
-html:has(#home:not([hidden])),body:has(#home:not([hidden])){overscroll-behavior-y:none}
+
 main.pull-today21>.month,main.pull-today21>#motionStage,main.pull-today21>#storageWarning{transform:translate3d(0,var(--pull-y21,0px),0);transition:none;will-change:transform}
 main.pull-today21.pull-settle21>.month,main.pull-today21.pull-settle21>#motionStage,main.pull-today21.pull-settle21>#storageWarning{transition:transform 300ms cubic-bezier(.18,.83,.3,1)}
 #pullHint{top:calc(var(--header-total) + 2px);background:none;border:0;border-radius:0;padding:4px 8px;display:flex;align-items:center;gap:7px;line-height:20px;opacity:0;color:var(--muted);z-index:3;transform:translate(-50%,0);transition:none}
@@ -267,7 +267,12 @@ body.sheet-locked21 .nav{backdrop-filter:none;-webkit-backdrop-filter:none;backg
 
 /* 2.5: motion polish. Keep independent translate / scale separate from swipe transforms. */
 /* One custom edge controller; avoid stacking native rubber-band with the custom one. */
-html:not(.sheet-locked21):has(#home:not([hidden])),body:not(.sheet-locked21):has(#home:not([hidden])){overscroll-behavior-y:none;}
+/* 2.5.5: let the system scroll view handle inertia and rubber banding.
+   Only the explicit pull-to-today gesture in an older month is custom. */
+html:not(.sheet-locked21):has(#home:not([hidden])),body:not(.sheet-locked21):has(#home:not([hidden])){overscroll-behavior-y:contain;}
+@media(prefers-reduced-motion:reduce){
+ html:not(.sheet-locked21):has(#home:not([hidden])),body:not(.sheet-locked21):has(#home:not([hidden])){overscroll-behavior-y:none;}
+}
 #searchBtn{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0!important;}
 #searchBtn svg{display:block;width:24px;height:24px;}
 .catbar span,.fixedbar19 i,.bar i:not(.over){background:var(--signal);}
@@ -324,7 +329,7 @@ body.sheet-locked21 #motionStage{scale:1;transition:none;transform-origin:center
 <section id="history" class="view gesture-area" hidden><div class="panel"><h2>Ausgaben nach Kategorie</h2><div id="categoryReport"></div></div><div class="panel direct19"><button class="insight-link" id="heatBtn19"><span>Ausgabenkalender</span><span class="chevron23" aria-hidden="true"></span></button><button class="insight-link" id="importBtn19"><span>CSV importieren</span><span class="chevron23" aria-hidden="true"></span></button></div><div class="panel"><h2>Alle Ausgaben <span class="muted" id="count"></span></h2><div id="all"></div></div></section>
 <section id="settings" class="view" hidden><div class="panel budget-overview19"><div class="flex sectionhead"><h2>Monatsbudget</h2><button class="quiet" id="editBudget19">Bearbeiten ›</button></div><p class="muted" id="budgetState19"></p><p id="budgetWarning24" class="note bad" hidden></p><div class="hero"><div class="muted">Einkommen</div><div class="value sensitive" id="income19"></div></div><div class="flex"><span>Variables Monatsbudget</span><strong class="sensitive" id="variable19"></strong></div></div><div class="panel"><div class="flex sectionhead"><h2>Fixkosten</h2><small id="fixedCount19"></small></div><div class="muted">Noch ausstehend</div><div class="detail-total sensitive" id="fixedOpen19"></div><div class="bar fixedbar19" role="progressbar" aria-label="Bestätigte Fixkosten" aria-valuemin="0" aria-valuemax="100"><i id="fixedProgress19"></i></div><div class="flex"><small class="sensitive" id="fixedPaid19"></small><small class="sensitive" id="fixedAll19"></small></div><div id="fixedList19"></div><p class="note">Haken bestätigen Zahlungen. Das Restbudget bleibt unverändert.</p></div><div class="panel"><h2>Sparraten</h2><div class="detail-total sensitive" id="saving19"></div><div id="savingRows19"></div><p class="note">Geplante Beträge, keine bestätigten Überweisungen.</p></div><div hidden><button class="insight-link" id="plannedBtn19"><span class="insight-label"><strong>Sparziele</strong><small class="muted sensitive" id="plannedText19"></small></span><span class="chevron23" aria-hidden="true"></span></button></div><details class="panel extra" id="budgetEdit19"><summary>Budget bearbeiten</summary><p class="muted">Änderungen gelten nur für diesen Monat. Neue Monate übernehmen Fixkosten und Sparraten aus der letzten bestätigten Planung als Entwurf. Einkommen neu eintragen; Restgeld und Zahlungshaken werden nicht übernommen. Gehalt dem vorgesehenen Budgetmonat zuordnen.</p><button id="copyPrevious24" type="button" class="quiet" hidden>Letzte bestätigte Planung übernehmen</button><form id="budgetForm"><label for="income">Einkommen für diesen Budgetmonat (€)</label><input id="income" inputmode="decimal" required><label for="invest">ETF-Sparziel (€)</label><input id="invest" inputmode="decimal" required><label for="reserve">Notgroschen / Tagesgeld (€)</label><input id="reserve" inputmode="decimal" required><label for="goals">Spargeld geplant (€)</label><input id="goals" inputmode="decimal" required><div class="divider"></div><h2>Fixkosten</h2><div class="budgetrow muted"><span>Bezeichnung</span><span>€/Monat</span><span></span></div><div id="fixedRows"></div><button type="button" id="newFixed">＋ Fixkosten hinzufügen</button><p class="note">Jährliche Rechnungen als Monatsrücklage eintragen, z. B. 120 € pro Jahr = 10 € monatlich.</p><div class="error" id="budgetError" role="alert"></div><button class="primary space" type="submit">Budget bestätigen & speichern</button></form></details>
 <div class="panel"><h2>Monatsabschluss</h2><p class="muted" id="closeStatus"></p><div class="subrows"><div class="flex"><span>Rechnerisches Restbudget</span><strong id="closeEstimate" data-money="true"></strong></div></div><form id="closeForm" class="bufferform"><label for="closeAmount">Tatsächlicher Überschuss / Fehlbetrag (€)</label><input id="closeAmount" inputmode="decimal" required placeholder="0,00"><p class="note">Positiv = zum Extra-Puffer, negativ = aus dem Extra-Puffer. Nur Geld aus diesem Monat berücksichtigen, nicht das nächste Gehalt oder den bisherigen Puffer. Fixkosten, Sparbeträge und offene Rechnungen vorher abgleichen.</p><label for="closeNote">Notiz zum Abgleich (bei Abweichung erforderlich)</label><input id="closeNote" maxlength="160" placeholder="z. B. tatsächliche Abbuchungen"><div id="closeError" class="error" role="alert"></div><button id="closeBtn" class="primary space" type="submit">Monat abschließen</button></form><button id="reopenBtn" class="space" hidden>Monat wieder öffnen</button></div><div class="panel"><button class="insight-link" id="recapBtn19"><span>Monatsauswertung</span><span class="chevron23" aria-hidden="true"></span></button><div hidden><h2 class="space">Monatsbericht</h2><p class="muted">Kopiere den Bericht in dein ChatGPT-Finanzprojekt. Es wird nichts automatisch übertragen.</p><div class="stack space"><button id="copyReport">Bericht kopieren</button><button id="csvExport">Ausgaben als CSV exportieren</button></div><details class="space"><summary>Bericht anzeigen</summary><pre class="summary" id="reportText"></pre></details></div></div>
-<div class="panel" hidden id="backupPanel19"><h2>Datensicherung</h2><p class="muted">Alle Daten bleiben lokal in dieser App-Installation. Beim Löschen von Website-Daten können sie verloren gehen. Sicherungen enthalten private Finanzdaten.</p><div class="stack space"><button id="backup">JSON-Backup speichern</button><button id="restoreBtn">Backup wiederherstellen</button><input id="restore" type="file" accept=".json,application/json" hidden></div></div><p class="footer muted">SAM Finance 2.5.4 · Lokale Daten</p></section>
+<div class="panel" hidden id="backupPanel19"><h2>Datensicherung</h2><p class="muted">Alle Daten bleiben lokal in dieser App-Installation. Beim Löschen von Website-Daten können sie verloren gehen. Sicherungen enthalten private Finanzdaten.</p><div class="stack space"><button id="backup">JSON-Backup speichern</button><button id="restoreBtn">Backup wiederherstellen</button><input id="restore" type="file" accept=".json,application/json" hidden></div></div><p class="footer muted">SAM Finance 2.5.5 · Lokale Daten</p></section>
 <section id="buffer" class="view" hidden><div class="panel"><div class="flex sectionhead"><h2>Vermögen</h2><button class="quiet" id="wealthUpdate19">Aktualisieren ›</button></div><div class="wealth-total20"><div class="muted">Erfasstes Vermögen</div><div class="value sensitive" id="wealthTotal20"></div><p class="note" id="wealthDate19"></p><div id="wealthBar20" class="wealth-bar20"></div></div><div id="wealthOverview19"></div><div class="personal23"><div class="flex sectionhead"><h2>Meine Sparziele</h2><button class="quiet goal-add23" id="newGoal23" aria-label="Neues Sparziel">＋ Neu</button></div><p class="muted sensitive" id="reserveText203"></p><div id="personalGoals23"></div><button hidden id="reserveLink203" type="button">Sparziele</button></div><button class="insight-link" id="wealthBtn" aria-label="Vermögensverlauf öffnen">Vermögensverlauf <span class="chevron23" aria-hidden="true"></span></button><div class="wealth-targets20"><div class="flex sectionhead"><h2>Vermögensziele</h2><button class="quiet" id="targetsBtn">Bearbeiten ›</button></div><div id="wealthTargets20"></div></div><button class="insight-link" id="simBtn19">Sparsimulator <span class="chevron23" aria-hidden="true"></span></button></div><div class="hero"><div class="muted">Extra-Puffer</div><div class="value" id="bufferBalance" data-money="true"></div><p class="muted">Restgeld abgeschlossener Monate · unabhängig vom Monatsbudget</p></div><div class="grid"><div class="metric"><small>Hinzugefügt</small><strong id="bufferIn" data-money="true"></strong></div><div class="metric"><small>Verwendet</small><strong id="bufferOut" data-money="true"></strong></div></div><button class="primary" id="bufferCloseLink">Zum Monatsabschluss</button><details class="panel extra"><summary>Puffer verwenden</summary><form id="withdrawForm"><label for="withdrawAmount">Betrag (€)</label><input id="withdrawAmount" inputmode="decimal" required><label for="withdrawNote">Verwendungszweck</label><input id="withdrawNote" required maxlength="160" placeholder="z. B. zusätzliche ETF-Einzahlung"><p class="note">Nur für separate Entnahmen außerhalb des Monatsbudgets. Normale Monatsausgaben weiterhin unter Ausgaben erfassen; einen Fehlbetrag erst beim Monatsabschluss ausgleichen. Nicht doppelt erfassen.</p><div class="error" id="withdrawError" role="alert"></div><button class="primary space" type="submit">Entnahme speichern</button></form></details><div class="panel"><h2>Verlauf</h2><div id="bufferHistory"></div></div><p class="note">Der Puffer ist eine manuelle Buchführung, kein live abgerufener Trade-Republic-Kontostand. Notgroschen und ETF bleiben getrennt.</p></section></div></main><dialog id="detailSheet" class="sheet" aria-labelledby="sheetTitle"><div class="sheet-top21"><div class="sheet-handle" role="button" tabindex="0" aria-label="Fenster vergrößern oder verkleinern"></div><div class="flex"><h2 id="sheetTitle" tabindex="-1"></h2><button id="sheetClose" class="sheet-close" aria-label="Schließen">×</button></div></div><div id="sheetBody" class="space"></div></dialog><nav class="nav" aria-label="Navigation"><span class="nav-highlight" aria-hidden="true"></span><button data-view="home" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Übersicht</button><button data-view="history"><svg viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16v-5m5 5V6m5 10V9"/></svg>Ausgaben</button><button data-view="settings"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>Budget</button><button data-view="buffer"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M6 7V4h12v3m-2 6h5"/></svg>Vermögen</button></nav><div id="pageScroll251" aria-hidden="true"></div><div class="toast" id="toast" hidden role="status"></div>
 <div id="sheetDim252" aria-hidden="true"></div><div id="edgeRail" hidden aria-hidden="true"></div><div id="pullHint" class="pull-indicator" aria-hidden="true"><span class="pull-arrow21">↓</span><span id="pullText21">Zum aktuellen Monat</span></div><script>
 'use strict';
@@ -426,7 +431,11 @@ function queueSheetPaint231(m,x,y){m.pending={x,y};if(sheetFrame231)return;sheet
 function flushSheetPaint231(m){stopSheetFrame231();if(m?.pending){const p=m.pending;m.pending=null;paintSheet231(m,p.x,p.y);}}
 
 function sheetViewport21(){const vp=window.visualViewport,h=vp?.height||innerHeight,d=$('detailSheet'),full=Math.max(120,h);if(sheetMotion231||sheetOpening232)return;d.style.setProperty('--sheet-viewport21',Math.max(120,h-12)+'px');d.style.setProperty('--sheet-full22',full+'px');const inset=Math.max(0,innerHeight-(h+(vp?.offsetTop||0)));d.style.bottom=inset+'px';if(d.open&&!sheetGesture21){d.style.height='';d.style.maxHeight=d.classList.contains('full22')?'':Math.floor(full*.85)+'px';}}
-function lockSheet21(){if(sheetLock21)return;const y=window.scrollY;sheetLock21={y,focus:document.activeElement};document.body.style.setProperty('--locked-top21',-y+'px');document.documentElement.classList.add('sheet-locked21');document.body.classList.add('sheet-locked21');depth252(0);sheetViewport21();}
+function stableScroll255(){
+ const root=document.scrollingElement||document.documentElement;
+ return Math.max(0,Math.min(window.scrollY,Math.max(0,root.scrollHeight-root.clientHeight)));
+}
+function lockSheet21(){if(sheetLock21)return;const y=stableScroll255();sheetLock21={y,focus:document.activeElement};document.body.style.setProperty('--locked-top21',-y+'px');document.documentElement.classList.add('sheet-locked21');document.body.classList.add('sheet-locked21');depth252(0);sheetViewport21();}
 function unlockSheet21(){if(!sheetLock21)return;const {y,focus}=sheetLock21;sheetLock21=null;document.documentElement.classList.remove('sheet-locked21');document.body.classList.remove('sheet-locked21','depth-ready25');cancelDepth252();sheetStage252.style.scale='';sheetDim252.style.opacity='0';document.body.style.removeProperty('--locked-top21');$('detailSheet').style.bottom='';window.scrollTo({top:y,left:0,behavior:'instant'});if(focus?.isConnected&&!focus.closest('dialog')&&!focus.matches('input,textarea,select')){try{focus.focus({preventScroll:true});}catch{}}updateCompact();}
 function resetSheetVisual21(){const d=$('detailSheet');cancelSheetOpening232();clearTimeout(sheetCloseTimer21);clearTimeout(sheetSettleTimer22);sheetCloseTimer21=0;clearSheetLayer231();d.getAnimations().forEach(a=>a.cancel());d.classList.remove('motion-sheet-close','motion-sheet-settle','motion-sheet-drag','full22');d.style.transform='';d.style.height='';d.style.maxHeight='';d.style.borderRadius='';d.style.transition='';}
 function showSheet(title,build,safePrivate=false){if(privacy&&!safePrivate){privacyHint241();return;}const d=$('detailSheet'),body=$('sheetBody'),wasOpen=d.open,wasFull=sheetMotion231?.targetFull??d.classList.contains('full22');resetPullToday21();cancelMonthDrag();closeOpenRow();resetSheetVisual21();sheetGesture21=null;$('sheetTitle').textContent=title;body.replaceChildren();build(body);body.scrollTop=0;if(!wasOpen){lockSheet21();try{d.showModal();}catch(e){unlockSheet21();throw e;}}sheetViewport21();compactHeight22=d.getBoundingClientRect().height;if(wasFull){d.classList.add('full22');d.style.maxHeight='';}handle.setAttribute('aria-expanded',String(wasFull));d.append($('toast'));$('sheetTitle').focus({preventScroll:true});body.scrollTop=0;if(!wasOpen)openSheet232(wasFull);else depth252(1);}
@@ -569,8 +578,16 @@ updateNavMotion();
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[contenteditable=true],#reportText,.summary'))e.preventDefault();});
 
 // 1.7 additions: snapshot data are actual manually confirmed balances, never plan amounts.
-function updateCompact(){if(sheetLock21)return;const header=document.querySelector('.top'),hero=view==='home'?$('remaining'):view==='buffer'?$('wealthTotal20'):view==='settings'?$('income19'):null;const active=!!hero&&window.scrollY>24&&hero.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom+4;document.body.classList.toggle('compact',active);const label=view==='buffer'?'Vermögen':view==='settings'?'Budget':view==='history'?'Ausgaben':'Finanzen';header.querySelector('h1').textContent=label;const value=view==='buffer'?$('wealthTotal20').textContent:view==='settings'?money(calc().b.income):money(calc().remaining);if($('compactValue').textContent!==value)$('compactValue').textContent=value;}
-window.addEventListener('scroll',()=>{updateCompact();},{passive:true});
+function updateCompact(scrollOnly=false){if(sheetLock21)return;const header=document.querySelector('.top'),hero=view==='home'?$('remaining'):view==='buffer'?$('wealthTotal20'):view==='settings'?$('income19'):null;const active=!!hero&&window.scrollY>24&&hero.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom+4;if(scrollOnly&&document.body.classList.contains('compact')===active)return;document.body.classList.toggle('compact',active);const label=view==='buffer'?'Vermögen':view==='settings'?'Budget':view==='history'?'Ausgaben':'Finanzen';const title=header.querySelector('h1');if(title.textContent!==label)title.textContent=label;const value=view==='buffer'?$('wealthTotal20').textContent:view==='settings'?money(calc().b.income):money(calc().remaining);if($('compactValue').textContent!==value)$('compactValue').textContent=value;}
+let compactScrollFrame255=0;
+window.addEventListener('scroll',()=>{
+ if(compactScrollFrame255||sheetLock21)return;
+ compactScrollFrame255=requestAnimationFrame(()=>{
+  compactScrollFrame255=0;
+  if(sheetLock21)return;
+  updateCompact(true);
+ });
+},{passive:true});
 $('compactValue').onclick=()=>window.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});$('compactValue').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('compactValue').click();}};
 function periodStart(end,p){if(p==='MAX')return '0000-01-01';let d=new Date(end+'T12:00:00'),n={'1M':1,'3M':3,'6M':6,'1J':12}[p];d.setDate(1);d.setMonth(d.getMonth()-n+1);return localDate(d);}
 function allExpenseRows(){return Object.entries(state.months).flatMap(([key,m])=>m.entries.map(e=>({...e,key}))).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));}
@@ -594,169 +611,66 @@ let edge=null;const addPage=$('add');function clearEdge(p){p?.peek?.remove();add
 function edgePreview(){let p=$('home').cloneNode(true);p.hidden=false;p.removeAttribute('id');p.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));p.className='edge-peek';p.setAttribute('aria-hidden','true');p.inert=true;p.style.opacity='1';$('motionStage').prepend(p);return p;}
 document.addEventListener('pointerdown',e=>{if(view!=='add'||$('detailSheet').open||(!addPage.contains(e.target)&&e.target!==$('edgeRail'))||!e.isPrimary||e.button!==0||e.clientX>32||e.target.closest('input,textarea,select,button'))return;dismissAddFocus18();edge={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),dx:0,active:false};});document.addEventListener('pointermove',e=>{if(!edge||edge.id!==e.pointerId)return;let dx=e.clientX-edge.x,dy=e.clientY-edge.y;if(!edge.active){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)||dx<-10){edge=null;return;}if(dx<9||dx<Math.abs(dy)*1.3)return;edge.active=true;dismissAddFocus18();edge.peek=edgePreview();addPage.getAnimations().forEach(a=>a.cancel());addPage.classList.remove('tab-enter');addPage.classList.add('edge-drag');try{addPage.setPointerCapture(e.pointerId);}catch{}}edge.dx=Math.max(0,Math.min(addPage.offsetWidth,dx));if(!reduced()){addPage.style.background='var(--bg)';addPage.style.transform=`translate3d(${edge.dx}px,0,0)`;}});function edgeEnd(e,cancel){if(!edge||e.pointerId!==edge.id)return;const p=edge;edge=null;if(!p.active)return;dismissAddFocus18();suppressMotionClick();let commit=!cancel&&(p.dx>Math.min(100,addPage.offsetWidth*.28)||p.dx>35&&p.dx/Math.max(1,performance.now()-p.t)>.55);if(commit&&($('amount').value||$('description').value||editing)&&!confirm('Ungespeicherte Eingabe verwerfen und zur Übersicht zurück?'))commit=false;if(reduced()){clearEdge(p);if(commit){resetForm();setView('home');}return;}addPage.classList.remove('edge-drag');addPage.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';addPage.style.transform=`translateX(${commit?addPage.offsetWidth:0}px)`;setTimeout(()=>{clearEdge(p);if(commit&&view==='add'){resetForm();setView('home');$('home').classList.remove('tab-enter');}},230);}
 document.addEventListener('pointerup',e=>edgeEnd(e,false));document.addEventListener('pointercancel',e=>edgeEnd(e,true));
-// A single edge gesture owns both ends, including pull-to-current-month.
+// Only a deliberate upper-edge pull on a non-current month is custom.
 const pullHint=$('pullHint'),pullMain21=document.querySelector('main'),pullText21=$('pullText21');
 let edgeGesture252=null,edgeFrame252=0,edgeOffset252=0,edgePending252=null;
 const edgeThreshold252=90;
 function edgeEligible252(){return view==='home'&&!$('home').hidden&&!orderMode&&!monthAnim&&!$('detailSheet').open;}
-function edgeBounds252(){const root=document.scrollingElement||document.documentElement;return {top:root.scrollTop<=2,bottom:root.scrollTop>=Math.max(0,root.scrollHeight-root.clientHeight)-2};}
+function edgeAtTop255(){return (document.scrollingElement||document.documentElement).scrollTop<=2;}
 function edgeResistance252(raw){return Math.min(110,raw*.70/(1+raw/240));}
 function edgeInverse252(y){return y<=0?0:y/(.70-y/240);}
 function edgeHint252(y,show,ready){pullHint.classList.toggle('ready21',!!ready);pullHint.style.opacity=String(show?(reduced()?1:Math.max(0,Math.min(1,(y-6)/28))):0);pullHint.style.transform=`translate(-50%,${reduced()?0:Math.max(0,Math.min(32,y/2-12))}px)`;const text=ready?'Loslassen für heute':'Zum aktuellen Monat';if(pullText21.textContent!==text)pullText21.textContent=text;}
 function paintEdge252(y,show=false,ready=false){edgeOffset252=y;pullMain21.classList.toggle('edge252',Math.abs(y)>.05);pullMain21.style.setProperty('--edge-y252',(reduced()?0:y)+'px');edgeHint252(Math.max(0,y),show,ready);}
 function stopEdgeFrame252(){cancelAnimationFrame(edgeFrame252);edgeFrame252=0;edgePending252=null;}
-function resetPullToday21(){coast254=null;stopEdgeFrame252();edgeGesture252=null;paintEdge252(0);pullMain21.style.removeProperty('--edge-y252');}
+function clearPullGesture255(){document.removeEventListener('touchmove',movePull255,true);document.removeEventListener('touchend',endPull255,true);edgeGesture252=null;}
+function resetPullToday21(){stopEdgeFrame252();clearPullGesture255();paintEdge252(0);pullMain21.style.removeProperty('--edge-y252');}
 function flushEdge252(){const p=edgePending252;if(!p)return;stopEdgeFrame252();paintEdge252(p.y,p.hint,p.ready);}
 function queueEdge252(y,hint,ready){edgePending252={y,hint,ready};if(edgeFrame252)return;edgeFrame252=requestAnimationFrame(()=>{edgeFrame252=0;const p=edgePending252;edgePending252=null;if(p)paintEdge252(p.y,p.hint,p.ready);});}
-// A fling can reach the bottom after touchend. Use its last scroll velocity
-// as the initial slope of the same damped spring used for a direct pull.
-function springEdge252(show=false,velocity=0,impact=false){
- flushEdge252();stopEdgeFrame252();
- const start=edgeOffset252,omega=19;
- const v=impact ? -2600*Math.tanh(Math.max(0,-velocity)/2.6) : Math.max(-500,Math.min(500,velocity*1000));
- if(reduced()||(Math.abs(start)<.4&&(!impact||v>-70))){paintEdge252(0);return;}
- const t0=performance.now()-(impact?6:0),b=v+omega*start,sign=Math.sign(start||v);
- function tick(now){
-  edgeFrame252=0;
-  if(!edgeEligible252()){resetPullToday21();return;}
-  const t=Math.max(0,(now-t0)/1000),next=(start+b*t)*Math.exp(-omega*t);
-  if(t>.65||(t>1/omega&&Math.abs(next)<.4)||(next*sign<0)){paintEdge252(0);return;}
-  paintEdge252(next,show,false);edgeFrame252=requestAnimationFrame(tick);
- }
- if(impact)tick(performance.now());else edgeFrame252=requestAnimationFrame(tick);
-}
-function finishEdge252(cancel=false){const g=edgeGesture252;edgeGesture252=null;if(!g?.active)return;flushEdge252();suppressMotionClick();const commit=!cancel&&g.direction===1&&g.raw>=edgeThreshold252&&month!==nowMonth()&&edgeEligible252()&&edgeBounds252().top;if(commit){jumpMonth(nowMonth(),false);window.scrollTo(0,0);}const velocity=performance.now()-g.lastT<80?g.velocity:0;springEdge252(!commit&&g.direction===1&&month!==nowMonth(),cancel?0:velocity);}
-// Observe the document even when the browser owns the pan and touchmove
-// can no longer be cancelled. Only a vertical touch can arm a bottom impact.
-let coast254=null;
-function sampleBottom254(g,now){
- const root=document.scrollingElement||document.documentElement;
- const pos=root.scrollTop,max=Math.max(0,root.scrollHeight-root.clientHeight);
- const step=pos-g.pos,dt=now-g.scrollTime;
- if(step!==0){
-  const speed=step/Math.max(8,dt);
-  const old=dt<100&&g.speed>0?g.speed:0;
-  // The last step may be clipped to just a fraction of a frame.
-  if(step<0)g.speed=0;
-  else if(pos>=max-.5)g.speed=Math.max(old*.9,speed);
-  else g.speed=old ? .35*old+.65*speed : speed;
-  // Touch and scroll events may arrive in different frames. Keep one
-  // reference for the whole pan, allowing for the initial motion threshold.
-  if(!g.started){
-   g.started=true;
-   g.distance+=Math.max(0,Math.min(16,g.anchor-g.finger-step));
-  }
-  g.scrollTime=now;g.pos=pos;
- }
- if(pos<max-.5||max<1){
-  if(g.atEnd){
-   g.atEnd=false;
-   g.distance=max-pos;
-   g.anchor=g.finger;
-   springEdge252();
-  }else if(step<0||max!==g.max){
-   g.distance=max-pos;
-   g.anchor=g.finger;
-   g.max=max;
-  }
-  return;
- }
- if(g.atEnd||step<=0)return;
- g.atEnd=true;
- if(g.released){
-  coast254=null;
-  springEdge252(false,-g.speed,true);
-  return;
- }
- // Only translate the part of this swipe that the document could not consume.
- g.raw=Math.min(100,Math.max(0,g.anchor-g.finger-g.distance));
- g.anchor=g.finger+g.raw;
-}
-function dragBottom254(g){
- g.raw=Math.max(0,g.anchor-g.finger);
- queueEdge252(-edgeResistance252(g.raw),false,false);
-}
-function releaseNative254(g,cancel){
- edgeGesture252=null;
- const now=performance.now();
- if(!cancel&&edgeEligible252())sampleBottom254(g,now);
- if(g.atEnd){
-  flushEdge252();
-  const speed=cancel||now-g.moveTime>85?0:Math.max(0,g.fingerSpeed);
-  if(Math.abs(edgeOffset252)<1) springEdge252(false,-speed,true);
-  else springEdge252(false,-speed*.7/Math.pow(1+g.raw/240,2));
- }else if(!cancel&&now-g.moveTime<110&&g.fingerSpeed>0){
-  g.released=true;coast254=g;
- }
-}
+function springEdge252(show=false,velocity=0){flushEdge252();stopEdgeFrame252();const start=edgeOffset252;if(reduced()||Math.abs(start)<.4){paintEdge252(0);return;}const t0=performance.now(),omega=19;const v=Math.max(-500,Math.min(500,velocity*1000));const b=v+omega*start;const tick=now=>{edgeFrame252=0;if(!edgeEligible252()){resetPullToday21();return;}const t=Math.max(0,(now-t0)/1000),next=(start+b*t)*Math.exp(-omega*t);if(t>.65||Math.abs(next)<.4||Math.sign(next)!==Math.sign(start)){paintEdge252(0);return;}paintEdge252(next,show,false);edgeFrame252=requestAnimationFrame(tick);};edgeFrame252=requestAnimationFrame(tick);}
+function finishEdge252(cancel=false){const g=edgeGesture252;clearPullGesture255();if(!g?.active)return;flushEdge252();suppressMotionClick();const commit=!cancel&&g.direction===1&&g.raw>=edgeThreshold252&&month!==nowMonth()&&edgeEligible252()&&edgeAtTop255();if(commit){jumpMonth(nowMonth(),false);window.scrollTo(0,0);}const velocity=performance.now()-g.lastT<80?g.velocity:0;springEdge252(!commit&&g.direction===1&&month!==nowMonth(),cancel?0:velocity);}
 document.addEventListener('touchstart',e=>{
- coast254=null;
- if(edgeGesture252?.native){releaseNative254(edgeGesture252,true);return;}
  if(edgeGesture252?.active){finishEdge252(true);return;}
- edgeGesture252=null;
- if(!edgeEligible252()||e.touches.length!==1||!e.target.closest('main')||e.target.closest('input,textarea,select,[contenteditable=true],.order-grip,.grip,dialog,.nav'))return;
- const t=e.touches[0],bounds=edgeBounds252(),now=performance.now(),root=document.scrollingElement||document.documentElement;
- edgeGesture252={id:t.identifier,x:t.clientX,y:t.clientY,top:bounds.top,bottom:bounds.bottom,active:false,
-  lastT:now,lastOffset:edgeOffset252,velocity:0,raw:0,anchor:t.clientY,finger:t.clientY,moveTime:now,
-  max:root.scrollHeight-root.clientHeight,distance:root.scrollHeight-root.clientHeight-root.scrollTop,pos:root.scrollTop,scrollTime:now,speed:0,fingerSpeed:0};
+ clearPullGesture255();
+ if(!edgeEligible252()||month===nowMonth()||!edgeAtTop255()||e.touches.length!==1||
+    !e.target.closest('#home,.month,.top')||
+    e.target.closest('input,textarea,select,[contenteditable=true],#paceChart,svg.pacechart,svg.detail-chart,.wealth-scrub233,.order-grip,.order-head,dialog,.nav'))return;
+ const t=e.touches[0];
+ edgeGesture252={id:t.identifier,x:t.clientX,y:t.clientY,active:false,lastT:performance.now(),lastOffset:edgeOffset252,velocity:0,raw:0};
+ // Install non-passive listeners only for this candidate gesture. Every
+ // ordinary pan can stay on the browser's native scrolling path.
+ document.addEventListener('touchmove',movePull255,{capture:true,passive:false});
+ document.addEventListener('touchend',endPull255,{capture:true,passive:false});
 },{capture:true,passive:true});
-document.addEventListener('touchmove',e=>{
+function movePull255(e){
  const g=edgeGesture252;if(!g)return;
  const t=Array.from(e.touches).find(t=>t.identifier===g.id);
- if(!edgeEligible252()||!t||e.touches.length!==1){if(g.native)releaseNative254(g,true);else finishEdge252(true);return;}
- const dx=t.clientX-g.x,dy=t.clientY-g.y,now=performance.now();
- if(!g.active&&!g.native){
-  if(Math.abs(dx)>7&&Math.abs(dx)>=Math.abs(dy)){edgeGesture252=null;return;}
+ if(!edgeEligible252()||!t||e.touches.length!==1){finishEdge252(true);return;}
+ const dx=t.clientX-g.x,dy=t.clientY-g.y;
+ if(!g.active){
+  if(Math.abs(dx)>7&&Math.abs(dx)>=Math.abs(dy)){clearPullGesture255();return;}
   if(Math.abs(dy)<5||Math.abs(dy)<Math.abs(dx)*1.2)return;
-  if(e.defaultPrevented){edgeGesture252=null;return;}
-  const bounds=edgeBounds252();
-  const top=g.top&&bounds.top&&dy>0;
-  const bottom=g.bottom&&bounds.bottom&&dy<0;
-  if(e.cancelable&&(top||bottom)){
-   g.active=true;g.direction=top?1:-1;stopEdgeFrame252();
-   g.base=edgeInverse252(Math.max(0,g.direction*edgeOffset252));
-   g.lastOffset=edgeOffset252;g.lastT=now;
-   cancelMonthDrag();closeOpenRow();$('home').getAnimations().forEach(a=>a.cancel());$('home').classList.remove('tab-enter','month-enter');
-  }else{
-   if(reduced()){edgeGesture252=null;return;}
-   g.native=true;
+  // Never claim a normal pan, even when it started at the upper edge.
+  if(dy<=0||e.defaultPrevented||!e.cancelable||!edgeAtTop255()){
+   clearPullGesture255();return;
   }
- }
- if(g.native){
-  const dt=now-g.moveTime,speed=(g.finger-t.clientY)/Math.max(8,dt);
-  g.fingerSpeed=dt>90||speed*g.fingerSpeed<=0?speed:.35*g.fingerSpeed+.65*speed;
-  g.moveTime=now;g.finger=t.clientY;
-  if(!g.atEnd)sampleBottom254(g,now);
-  if(g.atEnd)dragBottom254(g);
-  return;
+  g.active=true;g.direction=1;stopEdgeFrame252();
+  g.base=edgeInverse252(Math.max(0,edgeOffset252));g.lastOffset=edgeOffset252;g.lastT=performance.now();
+  cancelMonthDrag();closeOpenRow();$('home').getAnimations().forEach(a=>a.cancel());$('home').classList.remove('tab-enter','month-enter');
  }
  if(e.cancelable)e.preventDefault();
- g.raw=Math.max(0,g.base+g.direction*dy);
- const y=g.direction*edgeResistance252(g.raw),dt=Math.max(1,now-g.lastT);
+ g.raw=Math.max(0,g.base+dy);
+ const y=edgeResistance252(g.raw),now=performance.now(),dt=Math.max(1,now-g.lastT);
  g.velocity=.55*g.velocity+.45*(y-g.lastOffset)/dt;g.lastT=now;g.lastOffset=y;
- const hint=g.direction===1&&month!==nowMonth();
- queueEdge252(y,hint,hint&&g.raw>=edgeThreshold252);
-},{capture:true,passive:false});
-document.addEventListener('touchend',e=>{
- const g=edgeGesture252;if(!g||!Array.from(e.changedTouches).some(t=>t.identifier===g.id))return;
- if(g.native){releaseNative254(g,false);return;}
- if(g.active&&e.cancelable)e.preventDefault();finishEdge252(false);
-},{capture:true,passive:false});
-document.addEventListener('touchcancel',()=>{
- coast254=null;if(edgeGesture252?.native)releaseNative254(edgeGesture252,true);else finishEdge252(true);
-},{capture:true,passive:true});
+ queueEdge252(y,true,g.raw>=edgeThreshold252);
+}
+function endPull255(e){
+ if(!edgeGesture252||!Array.from(e.changedTouches).some(t=>t.identifier===edgeGesture252.id))return;
+ if(edgeGesture252.active&&e.cancelable)e.preventDefault();finishEdge252(false);
+}
+document.addEventListener('touchcancel',()=>finishEdge252(true),{capture:true,passive:true});
 window.addEventListener('scroll',()=>{
- if(edgeGesture252?.active)return;
- const g=edgeGesture252?.native?edgeGesture252:coast254;
- if(g){
-  const now=performance.now();
-  if(!edgeEligible252()||reduced()||(g.released&&now-Math.max(g.scrollTime,g.moveTime)>160)){resetPullToday21();return;}
-  const wasAtEnd=g.atEnd;
-  sampleBottom254(g,now);
-  if(!wasAtEnd&&g.atEnd&&!g.released)dragBottom254(g);
- }else if(Math.abs(edgeOffset252)>.4&&!edgeBounds252()[edgeOffset252>0?'top':'bottom'])resetPullToday21();
+ if(!edgeGesture252?.active&&Math.abs(edgeOffset252)>.4&&!edgeAtTop255())resetPullToday21();
 },{passive:true});
-window.addEventListener('scrollend',()=>{coast254=null;},{passive:true});
 window.addEventListener('blur',resetPullToday21);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetPullToday21();});
 
 
@@ -820,7 +734,7 @@ function render19(c){
  $('saving19').textContent=money(c.b.invest+c.b.reserve+c.b.goals);const sr=$('savingRows19');sr.replaceChildren();for(const [n,v] of [['ETF-Sparplan',c.b.invest],['Notgroschen',c.b.reserve],['Spargeld',c.b.goals]])sheetRow(sr,n,money(v));$('plannedText19').textContent=money(sum18(planned18()))+' aus Monatsbudget · '+money(reserveStats203().allocated)+' reserviert (gesamt)';const rs=reserveStats203();$('reserveText203').textContent=rs.short?money(rs.short)+' fehlen · Zuordnungen prüfen':money(rs.allocated)+' zugewiesen · '+money(rs.free)+' frei';
  if(view==='buffer')renderWealth20();
 }
-function appSettings19(){const action=fn=>()=>privacy?privacyHint241():fn();showSheet('Einstellungen',root=>{sheetNote(root,'SAM Finance 2.5.4 · Daten bleiben lokal.');compactRow18(root,'JSON-Backup speichern',backupStatus24(),action(()=>$('backup').click()));compactRow18(root,'Backup wiederherstellen','Vorhandene JSON-Datei auswählen',action(()=>$('restoreBtn').click()));compactRow18(root,'Lokale Sicherungshistorie','Frühere Datenstände',action(openHistory18));compactRow18(root,'Kategorien','Eigene Kategorien verwalten',action(manageCats20));const reminder=backupReminder20();if(reminder)sheetNote(root,reminder);sheetNote(root,'Das Datum dokumentiert den angeforderten Download, nicht ob die Datei wirklich gespeichert wurde.');compactRow18(root,'Privatsphäre',privacy?'Beträge anzeigen':'Beträge ausblenden',togglePrivacy);sheetNote(root,'Darstellung folgt automatisch dem Hell- und Dunkelmodus deines Geräts. Backups enthalten private Finanzdaten.');},true);}
+function appSettings19(){const action=fn=>()=>privacy?privacyHint241():fn();showSheet('Einstellungen',root=>{sheetNote(root,'SAM Finance 2.5.5 · Daten bleiben lokal.');compactRow18(root,'JSON-Backup speichern',backupStatus24(),action(()=>$('backup').click()));compactRow18(root,'Backup wiederherstellen','Vorhandene JSON-Datei auswählen',action(()=>$('restoreBtn').click()));compactRow18(root,'Lokale Sicherungshistorie','Frühere Datenstände',action(openHistory18));compactRow18(root,'Kategorien','Eigene Kategorien verwalten',action(manageCats20));const reminder=backupReminder20();if(reminder)sheetNote(root,reminder);sheetNote(root,'Das Datum dokumentiert den angeforderten Download, nicht ob die Datei wirklich gespeichert wurde.');compactRow18(root,'Privatsphäre',privacy?'Beträge anzeigen':'Beträge ausblenden',togglePrivacy);sheetNote(root,'Darstellung folgt automatisch dem Hell- und Dunkelmodus deines Geräts. Backups enthalten private Finanzdaten.');},true);}
 $('appSettings19').onclick=appSettings19;$('insightsHome').onclick=()=>setView('settings');$('forecastBtn19').onclick=()=>{if(!privacy)openForecast18();};$('heatBtn19').onclick=()=>{if(!privacy)openHeat18();};$('importBtn19').onclick=()=>{if(!privacy)openImport18();};$('plannedBtn19').onclick=()=>{if(!privacy)openPlanned18();};$('reserveLink203').onclick=()=>{if(!privacy)openPlanned18(true);};$('recapBtn19').onclick=()=>{if(!privacy)openRecap18();};$('simBtn19').onclick=()=>{if(!privacy)openSim18();};$('targetsBtn').onclick=()=>{if(!privacy)openTargets18();};$('wealthUpdate19').onclick=()=>{if(!privacy)wealthForm();};$('editBudget19').onclick=()=>{$('budgetEdit19').open=true;$('budgetEdit19').scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'});};
 
 
@@ -834,7 +748,7 @@ function quickAmount20(e){const key=e.date.slice(0,7);if(state.months[key]?.clos
 function categoryList20(name,key){showSheet(name,root=>{const rows=(state.months[key]?.entries||[]).filter(e=>e.category===name).sort((a,b)=>b.date.localeCompare(a.date));sheetNote(root,monthTitle(key));root.append(element('div','detail-total sensitive',money(sum18(rows))));for(const e of rows){let b=element('button','search-result');let r=element('div','flex');r.append(element('strong','',e.note||e.category),element('span','sensitive',money(-e.amount)));b.append(r,element('small','muted',dateLabel20(e.date)));b.onclick=()=>entryMenu(e);root.append(b);}if(!rows.length)sheetNote(root,'Keine Ausgaben in diesem Monat.');});}
 function paceLabel20(key,c,elapsed,n,spentSoFar,last){if(c.remaining<0)return 'Budget überschritten · '+money(-c.remaining)+' über dem Limit';if(key<nowMonth())return 'Monat beendet · '+money(c.remaining)+' rechnerisch übrig';if(key>nowMonth())return 'Monat noch nicht begonnen.';const diff=spentSoFar-c.limit*elapsed/n;return Math.round(elapsed/n*100)+' % des Monats vorbei · '+(Math.abs(diff)<1?'Im Zeitplan':diff>0?'Ausgaben schneller als geplant':'Ausgaben langsamer als geplant')+(last>elapsed?' (bis heute)':'');}
 function renderWealth20(){const last=[...(state.wealth||[])].sort((a,b)=>a.date.localeCompare(b.date)).at(-1),etf=state.insights?.etf,targets=state.insights?.targets||{emergency:250000,goals:50000,etf:1000000};const rows=[['ETF-Depot',etf?.amount,'#a0d4b8','etf'],['Notgroschen',last?.emergency,'#7289a5','emergency'],['Spargeld',last?.goals,'#b4a17e','goals'],['Extra-Puffer',bufferStats().balance,'#92929b','buffer']];const total=rows.reduce((s,r)=>s+(r[1]??0),0),known=rows.filter(r=>r[1]!==undefined);$('wealthTotal20').textContent=money(total);$('wealthDate19').textContent=(known.length<4?'Teilbetrag · fehlende Kontostände. ':'')+(last?'Rücklagen: '+dateLabel20(last.date):'Rücklagen noch nicht erfasst')+(etf?' · ETF: '+dateLabel20(etf.date):'');let bar=$('wealthBar20'),wr=$('wealthOverview19'),tr=$('wealthTargets20');bar.replaceChildren();wr.replaceChildren();tr.replaceChildren();for(const [n,v,color,k] of rows){if(total>0&&v>0){let a=element('span');a.style.width=v/total*100+'%';a.style.background=color;bar.append(a);}let row=element('div','flex sheet-row wealth-row20'),l=element('span'),dot=element('i','wealth-dot20');dot.style.background=color;l.append(dot,document.createTextNode(n));row.append(l,element('strong','sensitive',v===undefined?'—':money(v)));wr.append(row);if(k!=='buffer'){const target=targets[k],r=element('div','wealth-goal20'),line=element('div','flex');line.append(element('span','',n),element('small','sensitive',v===undefined?'— / '+money(target):money(v)+' / '+money(target)));r.append(line);if(target>0){const b=element('div','catbar'),f=element('span');f.style.width=Math.max(0,Math.min(100,(v??0)/target*100))+'%';b.append(f);r.append(b);}tr.append(r);}}sheetNote(wr,'Manuelle Kontostände und gebuchter Extra-Puffer. Laufendes Monatsbudget nicht enthalten.');renderWealthMini22();renderGoals23();}
-function rememberScroll20(v,m){scroll20.set(v+'|'+m,scrollY);}
+function rememberScroll20(v,m){scroll20.set(v+'|'+m,stableScroll255());}
 function navTap20(v){let now=performance.now();if(v===view){if(lastNav20.v===v&&now-lastNav20.t<450){if(scrollY>5)window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});else if(v!=='buffer'&&month!==nowMonth())jumpMonth(nowMonth());lastNav20={v:'',t:0};return;}lastNav20={v,t:now};return;}lastNav20={v,t:now};setView(v);}
 function backupReminder20(){const d=backupDate24();return !d?'Noch kein externer Backup-Download auf diesem Gerät vermerkt.':Date.now()-d.getTime()>=30*86400000?'Letzter Backup-Download liegt mindestens 30 Tage zurück. Bitte eine neue Sicherung speichern.':'';}
 function finishExpense20(wasEdit,ok){const b=$('saveExpense');b.disabled=true;dismissAddFocus18();b.textContent=ok?'✓ Gespeichert':'Nur lokal im Fenster';b.classList.add('saving-done20');const finish=()=>{b.disabled=false;b.classList.remove('saving-done20');resetForm();setView(wasEdit?'history':'home');msg(ok?'Gespeichert':'Nur im aktuellen Fenster gespeichert');};if(reduced())finish();else setTimeout(finish,230);}
@@ -910,7 +824,7 @@ function updateBackup24(){const d=backupDate24(),due=!d||Date.now()-d.getTime()>
 function warnings24(c){const out=[];if(c.limit<0&&c.b.confirmed)out.push('Fixkosten und Sparraten übersteigen die Einnahmen um '+money(-c.limit)+'.');else if(c.b.confirmed&&c.remaining<0)out.push('Variables Budget um '+money(-c.remaining)+' überschritten.');const r=reserveStats203();if(r.short)out.push('Sparziel-Zuordnungen übersteigen das erfasste Spargeld um '+money(r.short)+'.');return out;}
 function qualityRender24(c){const w=$('budgetWarning24'),list=warnings24(c);$('unconfirmed').querySelector('.note').textContent=c.b.income===0?'Einkommen neu eintragen und übernommene Fixkosten und Sparraten prüfen.':'Bestätige die Planung für diesen Monat.';w.textContent=list.join(' ');w.hidden=!list.length;const prev=priorBudget24(month);$('copyPrevious24').hidden=!prev||!!state.months[month]?.closed;updateBackup24();}
 $('copyPrevious24').onclick=()=>{const prev=priorBudget24(month);if(!prev||getMonth().closed)return;if(!confirm('Fixkosten und Sparraten aus '+monthTitle(prev)+' in die Eingabemaske übernehmen? Das Einkommen bleibt unverändert. Erst Speichern übernimmt die Planung.'))return;const b=state.months[prev].budget;for(const k of ['invest','reserve','goals'])$(k).value=decimal(b[k]);$('fixedRows').replaceChildren();b.fixed.forEach(fixedRow);$('budgetError').textContent='Vorlage übernommen. Bitte Beträge und Einkommen prüfen.';};
-function report(){const money=formatMoney,c=calc(),b=c.b,f=fixedStats19(month,b),r=reserveStats203(),last=latestReserve203(),etf=etfRows23().at(-1),buffer=bufferStats().balance,known=last&&etf,all=(last?.emergency??0)+(last?.goals??0)+(etf?.amount??0)+buffer,fmt=v=>v===undefined?'nicht erfasst':money(v),targets=state.insights?.targets,prev=Object.keys(state.months).filter(k=>k<month&&state.months[k].budget.confirmed).sort().at(-1);const lines=[`SAM FINANCE 2.5.4 — ${monthTitle()}`,`Exportdatum: ${localDate(new Date())} | Budget ${b.confirmed?'bestätigt':'Entwurf'} | ${getMonth().closed?'abgeschlossen':'offen'}`, '', 'MONATSPLAN (Planwerte, keine Kontostände)',`Einkommen: ${money(b.income)}`,`Fixkosten: ${money(c.fixed)} | bestätigt: ${money(f.amount)} | offen: ${money(f.total-f.amount)}`,...b.fixed.map((x,i)=>`- ${x.name}: ${money(x.amount)} (${x.amount===0?'0 € geplant':f.paid.some(y=>y.key===JSON.stringify([i,x.name,x.amount]))?'bezahlt bestätigt':'offen / nicht bestätigt'})`),`ETF-Sparrate: ${money(b.invest)}`,`Notgroschen-Sparrate: ${money(b.reserve)}`,`Spargeld-Sparrate: ${money(b.goals)}`,`Sparraten gesamt: ${money(b.invest+b.reserve+b.goals)}${b.income>0?' ('+((b.invest+b.reserve+b.goals)/b.income*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %)':''}`,`Variables Budget: ${money(c.limit)}`,`Erfasste variable Ausgaben: ${money(c.spent)} (${c.entries.length} Buchungen)`,`Rechnerisch verfügbar: ${money(c.remaining)}`,`Monatsabschluss: ${getMonth().closed?money(getMonth().closed.amount)+' tatsächlich bestätigt':'offen'}`,`Aus Spargeld bezahlt (separat): ${money(sum18((state.insights?.reservePayments||[]).filter(x=>x.date.slice(0,7)===month)))}`,`Noch fällige Zahlungen aus Monatsbudget: ${money(sum18(planned18(month)))}`, '', 'VERMÖGEN (manuell erfasst, aktuellster jeweiliger Stand)',`ETF: ${fmt(etf?.amount)}${etf?' am '+etf.date:''}`,`Notgroschen: ${fmt(last?.emergency)}`,`Spargeld: ${fmt(last?.goals)}${last?' | Rücklagen-Stichtag: '+last.date:''}`,`Extra-Puffer: ${money(buffer)} (gebuchte Monatsabschlüsse abzüglich Entnahmen)`,`${known?'Erfasstes Gesamtvermögen':'Erfasster Teilbetrag'}: ${money(all)}`,`Spargeld zugewiesen: ${money(r.allocated)} | frei: ${money(r.free)}${r.short?' | Fehlzuordnung: '+money(r.short):''}`, ...(targets?[`Vermögensziele: ETF ${money(targets.etf)} | Notgroschen ${money(targets.emergency)} | Spargeld ${money(targets.goals)}`]:[]), '', 'SPARZIELE (Teil des Spargelds, nicht zusätzliches Vermögen)',...goals23().map(x=>`- ${x.note}: Ziel ${money(x.amount)}, zugewiesen ${money(x.reserved||0)}, fehlen ${money(x.amount-(x.reserved||0))}, ${goalDate23(x)}`), '', 'AUSGABEN NACH KATEGORIE',...cats.map(n=>({n,a:sum18(c.entries.filter(e=>e.category===n))})).filter(x=>x.a).sort((a,b)=>b.a-a.a).map(x=>`${x.n}: ${money(x.a)}`),'','EINZELAUSGABEN',...c.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`${e.date} | ${e.category} | ${money(e.amount)}${e.note?' | '+e.note:''}`)];if(!c.entries.length)lines.push('Keine erfasst');if(prev){const p=peekMonth(prev);lines.push('',`VERGLEICH ${monthTitle(prev)} (${state.months[prev].closed?'abgeschlossen':'nicht abgeschlossen'}): Einkommen ${money(p.b.income)}, Fixkosten ${money(p.fixed)}, Sparraten ${money(p.b.invest+p.b.reserve+p.b.goals)}, variable Ausgaben ${money(p.spent)}, rechnerischer Rest ${money(p.remaining)}`);}const warn=warnings24(c);if(warn.length)lines.push('','HINWEISE',...warn);lines.push('','Bitte prüfe realistische Planwerte für Einkommen, Fixkosten, Sparraten und variables Budget, berücksichtige fällige Sparziele, unterscheide bestätigte Zahlungen von Planwerten und frage bei fehlenden Angaben nach. Keine automatische Übertragung; Kontostände können unterschiedliche Stichtage haben.');return lines.join('\n');}
+function report(){const money=formatMoney,c=calc(),b=c.b,f=fixedStats19(month,b),r=reserveStats203(),last=latestReserve203(),etf=etfRows23().at(-1),buffer=bufferStats().balance,known=last&&etf,all=(last?.emergency??0)+(last?.goals??0)+(etf?.amount??0)+buffer,fmt=v=>v===undefined?'nicht erfasst':money(v),targets=state.insights?.targets,prev=Object.keys(state.months).filter(k=>k<month&&state.months[k].budget.confirmed).sort().at(-1);const lines=[`SAM FINANCE 2.5.5 — ${monthTitle()}`,`Exportdatum: ${localDate(new Date())} | Budget ${b.confirmed?'bestätigt':'Entwurf'} | ${getMonth().closed?'abgeschlossen':'offen'}`, '', 'MONATSPLAN (Planwerte, keine Kontostände)',`Einkommen: ${money(b.income)}`,`Fixkosten: ${money(c.fixed)} | bestätigt: ${money(f.amount)} | offen: ${money(f.total-f.amount)}`,...b.fixed.map((x,i)=>`- ${x.name}: ${money(x.amount)} (${x.amount===0?'0 € geplant':f.paid.some(y=>y.key===JSON.stringify([i,x.name,x.amount]))?'bezahlt bestätigt':'offen / nicht bestätigt'})`),`ETF-Sparrate: ${money(b.invest)}`,`Notgroschen-Sparrate: ${money(b.reserve)}`,`Spargeld-Sparrate: ${money(b.goals)}`,`Sparraten gesamt: ${money(b.invest+b.reserve+b.goals)}${b.income>0?' ('+((b.invest+b.reserve+b.goals)/b.income*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %)':''}`,`Variables Budget: ${money(c.limit)}`,`Erfasste variable Ausgaben: ${money(c.spent)} (${c.entries.length} Buchungen)`,`Rechnerisch verfügbar: ${money(c.remaining)}`,`Monatsabschluss: ${getMonth().closed?money(getMonth().closed.amount)+' tatsächlich bestätigt':'offen'}`,`Aus Spargeld bezahlt (separat): ${money(sum18((state.insights?.reservePayments||[]).filter(x=>x.date.slice(0,7)===month)))}`,`Noch fällige Zahlungen aus Monatsbudget: ${money(sum18(planned18(month)))}`, '', 'VERMÖGEN (manuell erfasst, aktuellster jeweiliger Stand)',`ETF: ${fmt(etf?.amount)}${etf?' am '+etf.date:''}`,`Notgroschen: ${fmt(last?.emergency)}`,`Spargeld: ${fmt(last?.goals)}${last?' | Rücklagen-Stichtag: '+last.date:''}`,`Extra-Puffer: ${money(buffer)} (gebuchte Monatsabschlüsse abzüglich Entnahmen)`,`${known?'Erfasstes Gesamtvermögen':'Erfasster Teilbetrag'}: ${money(all)}`,`Spargeld zugewiesen: ${money(r.allocated)} | frei: ${money(r.free)}${r.short?' | Fehlzuordnung: '+money(r.short):''}`, ...(targets?[`Vermögensziele: ETF ${money(targets.etf)} | Notgroschen ${money(targets.emergency)} | Spargeld ${money(targets.goals)}`]:[]), '', 'SPARZIELE (Teil des Spargelds, nicht zusätzliches Vermögen)',...goals23().map(x=>`- ${x.note}: Ziel ${money(x.amount)}, zugewiesen ${money(x.reserved||0)}, fehlen ${money(x.amount-(x.reserved||0))}, ${goalDate23(x)}`), '', 'AUSGABEN NACH KATEGORIE',...cats.map(n=>({n,a:sum18(c.entries.filter(e=>e.category===n))})).filter(x=>x.a).sort((a,b)=>b.a-a.a).map(x=>`${x.n}: ${money(x.a)}`),'','EINZELAUSGABEN',...c.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`${e.date} | ${e.category} | ${money(e.amount)}${e.note?' | '+e.note:''}`)];if(!c.entries.length)lines.push('Keine erfasst');if(prev){const p=peekMonth(prev);lines.push('',`VERGLEICH ${monthTitle(prev)} (${state.months[prev].closed?'abgeschlossen':'nicht abgeschlossen'}): Einkommen ${money(p.b.income)}, Fixkosten ${money(p.fixed)}, Sparraten ${money(p.b.invest+p.b.reserve+p.b.goals)}, variable Ausgaben ${money(p.spent)}, rechnerischer Rest ${money(p.remaining)}`);}const warn=warnings24(c);if(warn.length)lines.push('','HINWEISE',...warn);lines.push('','Bitte prüfe realistische Planwerte für Einkommen, Fixkosten, Sparraten und variables Budget, berücksichtige fällige Sparziele, unterscheide bestätigte Zahlungen von Planwerten und frage bei fehlenden Angaben nach. Keine automatische Übertragung; Kontostände können unterschiedliche Stichtage haben.');return lines.join('\n');}
 function applyPrivacy24(){document.body.classList.toggle('private',privacy);$('motionStage').inert=false;$('privacyNotice24').hidden=true;$('privacyToggle').textContent=privacy?'◉̸':'◉';$('privacyToggle').setAttribute('aria-pressed',String(privacy));$('privacyToggle').setAttribute('aria-label',privacy?'Beträge anzeigen':'Beträge ausblenden');$('toast').hidden=true;for(const id of ['budgetForm','closeForm','withdrawForm','expenseForm'])$(id).inert=privacy;if(privacy){document.activeElement?.blur();window.getSelection?.()?.removeAllRanges();$('sheetBody').replaceChildren();$('sheetTitle').textContent='';}try{localStorage.setItem('sam-finance-private24',privacy?'1':'0');}catch{} }
 function privacyHint241(){msg('Zum Öffnen oder Bearbeiten zuerst die Beträge über das Auge anzeigen.');}
 // Keep navigation, month selection and payment checkmarks usable. Sensitive forms and detail sheets require reveal.
